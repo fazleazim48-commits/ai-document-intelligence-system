@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
-from app.core.config import get_settings
+from app.core.config import BASE_DIR, ROOT_DIR, get_settings
 from app.core.security import (
     compute_sha256,
     resolve_safe_storage_path,
@@ -225,6 +225,123 @@ async def upload_documents(
                 "items": [r.model_dump() for r in results],
             },
         )
+
+    return UploadResponse(
+        uploaded_count=uploaded_count,
+        duplicate_count=duplicate_count,
+        rejected_count=rejected_count,
+        items=results,
+    )
+
+
+@router.post(
+    "/documents/load-samples",
+    response_model=UploadResponse,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(verify_api_key)],
+    tags=["Documents"],
+)
+def load_demo_samples(db: Session = Depends(get_db)):
+    """Ingest curated real demo documents (PDF, scanned OCR PDF, PNG, XLSX, CSV, conflict & corrupted PDF)."""
+    settings = get_settings()
+    demo_dir = BASE_DIR / "demo_samples"
+    if not demo_dir.is_dir():
+        demo_dir = ROOT_DIR / "sample_data"
+    if not demo_dir.is_dir():
+        raise HTTPException(status_code=404, detail="Demo sample directory not found.")
+
+    sample_names = [
+        "inv_digital_valid_01.pdf",
+        "inv_scanned_pdf_07.pdf",
+        "inv_image_png_09.png",
+        "ledger_multisheet_12.xlsx",
+        "ledger_invoices_13.csv",
+        "inv_math_error_03.pdf",
+        "inv_pdf_compare_conflict_14.pdf",
+        "corrupted_invalid_15.pdf",
+    ]
+
+    results: List[UploadItemResult] = []
+    uploaded_count = 0
+    duplicate_count = 0
+    rejected_count = 0
+
+    for fname in sample_names:
+        fpath = demo_dir / fname
+        if not fpath.is_file():
+            continue
+        try:
+            content = fpath.read_bytes()
+            guessed_mime, _ = mimetypes.guess_type(fname)
+            mime_type = guessed_mime or "application/octet-stream"
+            ext = validate_upload_metadata(fname, mime_type, len(content), content[:16])
+            file_hash = compute_sha256(content)
+
+            existing = db.query(Document).filter(Document.file_hash == file_hash).first()
+            if existing:
+                duplicate_count += 1
+                results.append(
+                    UploadItemResult(
+                        filename=fname,
+                        document_id=existing.id,
+                        status="DUPLICATE_SKIPPED",
+                        duplicate_of=existing.id,
+                        message=f"Already loaded as '{existing.original_filename}'.",
+                    )
+                )
+                continue
+
+            safe_name = sanitize_filename(fname)
+            doc = Document(
+                original_filename=fname,
+                stored_filename=safe_name,
+                file_path="pending",
+                file_extension=ext,
+                mime_type=mime_type,
+                file_size_bytes=len(content),
+                file_hash=file_hash,
+                processing_status=ProcessingStatus.UPLOADED.value,
+                validation_status=ValidationStatus.PENDING.value,
+            )
+            db.add(doc)
+            db.flush()
+
+            target_path = resolve_safe_storage_path(settings.storage_path, doc.id, safe_name)
+            target_path.write_bytes(content)
+            doc.stored_filename = target_path.name
+            doc.file_path = str(target_path)
+            db.commit()
+            db.refresh(doc)
+
+            db.add(
+                ProcessingHistory(
+                    document_id=doc.id,
+                    stage="UPLOAD",
+                    status="UPLOADED",
+                    message=f"Loaded demo sample '{fname}' ({len(content)} bytes).",
+                )
+            )
+            db.commit()
+
+            enqueue_document_processing(doc.id, db)
+            uploaded_count += 1
+            results.append(
+                UploadItemResult(
+                    filename=fname,
+                    document_id=doc.id,
+                    status="QUEUED",
+                    message="Demo sample loaded and queued for processing.",
+                )
+            )
+        except Exception as exc:
+            rejected_count += 1
+            results.append(
+                UploadItemResult(
+                    filename=fname,
+                    status="REJECTED",
+                    message=str(exc),
+                )
+            )
 
     return UploadResponse(
         uploaded_count=uploaded_count,

@@ -71,6 +71,11 @@ export const api = {
     return data;
   },
 
+  async loadDemoSamples(): Promise<UploadResponse> {
+    const { data } = await apiClient.post('/documents/load-samples');
+    return data;
+  },
+
   async listDocuments(params: {
     page?: number;
     page_size?: number;

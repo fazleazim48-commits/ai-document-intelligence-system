@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { CheckCircle2, FileUp, Loader2, UploadCloud, XCircle } from 'lucide-react';
+import { CheckCircle2, FileUp, Loader2, Sparkles, UploadCloud, XCircle } from 'lucide-react';
 import { api } from '../services/api';
 import type { UploadResponse } from '../types';
 
@@ -47,8 +47,38 @@ export const UploadDropzone: React.FC<UploadDropzoneProps> = ({ onUploadComplete
     }
   };
 
+  const handleLoadDemoSamples = async () => {
+    setUploading(true);
+    setProgress(100);
+    setError(null);
+    setResult(null);
+    try {
+      const resp = await api.loadDemoSamples();
+      setResult(resp);
+      if (onUploadComplete) onUploadComplete();
+    } catch (err: any) {
+      setError(err?.response?.data?.detail || err?.message || 'Failed to load demo samples.');
+    } finally {
+      setUploading(false);
+    }
+  };
+
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div className="text-xs text-slate-600">
+          Upload your own files or click to ingest the built-in multi-format demo pack (Digital PDF, Scanned OCR PDF, PNG, Excel, CSV, Math Error &amp; Corrupted PDF).
+        </div>
+        <button
+          type="button"
+          disabled={uploading}
+          onClick={handleLoadDemoSamples}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg disabled:opacity-50 shrink-0"
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          Load Demo Sample Files
+        </button>
+      </div>
       <div
         onDragOver={(e) => {
           e.preventDefault();

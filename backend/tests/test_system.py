@@ -322,3 +322,13 @@ def test_api_end_to_end_workflow(client: TestClient):
     analytics = client.get("/api/analytics", headers=HEADERS)
     assert analytics.status_code == 200
     assert analytics.json()["total_documents"] >= 5
+
+
+def test_load_demo_samples_endpoint(client: TestClient):
+    r = client.post("/api/documents/load-samples", headers=HEADERS)
+    assert r.status_code == 201
+    data = r.json()
+    assert data["uploaded_count"] + data["duplicate_count"] >= 8
+    for item in data["items"]:
+        if item["document_id"]:
+            _wait_for_completion(client, item["document_id"])
