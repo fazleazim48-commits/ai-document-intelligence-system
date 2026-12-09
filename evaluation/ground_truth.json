@@ -1,0 +1,203 @@
+{
+  "documents": [
+    {
+      "filename": "inv_digital_valid_01.pdf",
+      "expect_success": true,
+      "expected_ocr": false,
+      "expected_validation_status": "VALID",
+      "ground_truth": {
+        "invoice_number": "INV-2026-001",
+        "invoice_date": "2026-12-01",
+        "supplier_name": "ABC Limited",
+        "customer_name": "XYZ Company",
+        "subtotal": 1000.0,
+        "tax": 150.0,
+        "total": 1150.0,
+        "currency": "BDT"
+      }
+    },
+    {
+      "filename": "inv_digital_valid_02.pdf",
+      "expect_success": true,
+      "expected_ocr": false,
+      "expected_validation_status": "VALID",
+      "ground_truth": {
+        "invoice_number": "INV-2026-002",
+        "invoice_date": "2026-11-20",
+        "supplier_name": "Apex Tech Solutions",
+        "customer_name": "Global Retail Ltd",
+        "subtotal": 2500.0,
+        "tax": 250.0,
+        "total": 2750.0,
+        "currency": "USD"
+      }
+    },
+    {
+      "filename": "inv_math_error_03.pdf",
+      "expect_success": true,
+      "expected_ocr": false,
+      "expected_validation_status": "NEEDS_REVIEW",
+      "ground_truth": {
+        "invoice_number": "INV-2026-003",
+        "invoice_date": "2026-12-02",
+        "supplier_name": "Meridian Traders",
+        "customer_name": "XYZ Company",
+        "subtotal": 1000.0,
+        "tax": 150.0,
+        "total": 1250.0,
+        "currency": "USD"
+      }
+    },
+    {
+      "filename": "inv_line_mismatch_04.pdf",
+      "expect_success": true,
+      "expected_ocr": false,
+      "expected_validation_status": "NEEDS_REVIEW",
+      "ground_truth": {
+        "invoice_number": "INV-2026-004",
+        "invoice_date": "2026-12-03",
+        "supplier_name": "Vertex Office Corp",
+        "customer_name": "Alpha Industries",
+        "subtotal": 900.0,
+        "tax": 90.0,
+        "total": 990.0,
+        "currency": "EUR"
+      }
+    },
+    {
+      "filename": "inv_missing_fields_05.pdf",
+      "expect_success": true,
+      "expected_ocr": false,
+      "expected_validation_status": "NEEDS_REVIEW",
+      "ground_truth": {
+        "invoice_number": null,
+        "invoice_date": null,
+        "supplier_name": "Summit Services Ltd",
+        "customer_name": "Beta Corp",
+        "subtotal": 500.0,
+        "tax": 50.0,
+        "total": 550.0,
+        "currency": "BDT"
+      }
+    },
+    {
+      "filename": "inv_scanned_pdf_07.pdf",
+      "expect_success": true,
+      "expected_ocr": true,
+      "expected_validation_status": "VALID",
+      "ground_truth": {
+        "invoice_number": "INV-2026-007",
+        "invoice_date": "2026-12-04",
+        "supplier_name": "Beacon Industrial Ltd",
+        "customer_name": "XYZ Company",
+        "subtotal": 1200.0,
+        "tax": 120.0,
+        "total": 1320.0,
+        "currency": "USD"
+      }
+    },
+    {
+      "filename": "inv_multipage_20p_08.pdf",
+      "expect_success": true,
+      "expected_ocr": false,
+      "expected_validation_status": "VALID",
+      "ground_truth": {
+        "invoice_number": "INV-2026-008",
+        "invoice_date": "2026-12-05",
+        "supplier_name": "Atlas Manufacturing",
+        "customer_name": "Metro Retail",
+        "subtotal": 2000.0,
+        "tax": 300.0,
+        "total": 2300.0,
+        "currency": "BDT"
+      }
+    },
+    {
+      "filename": "inv_image_png_09.png",
+      "expect_success": true,
+      "expected_ocr": true,
+      "expected_validation_status": "VALID",
+      "ground_truth": {
+        "invoice_number": "INV-2026-009",
+        "invoice_date": "2026-12-06",
+        "supplier_name": "Horizon Logistics",
+        "customer_name": "XYZ Company",
+        "subtotal": 400.0,
+        "tax": 40.0,
+        "total": 440.0,
+        "currency": "EUR"
+      }
+    },
+    {
+      "filename": "inv_image_jpg_10.jpg",
+      "expect_success": true,
+      "expected_ocr": true,
+      "expected_validation_status": "VALID",
+      "ground_truth": {
+        "invoice_number": "INV-2026-010",
+        "invoice_date": "2026-12-07",
+        "supplier_name": "Nimbus Cloud Inc",
+        "customer_name": "Delta Holdings",
+        "subtotal": 800.0,
+        "tax": 80.0,
+        "total": 880.0,
+        "currency": "USD"
+      }
+    },
+    {
+      "filename": "inv_image_tiff_11.tiff",
+      "expect_success": true,
+      "expected_ocr": true,
+      "expected_validation_status": "VALID",
+      "ground_truth": {
+        "invoice_number": "INV-2026-011",
+        "invoice_date": "2026-12-08",
+        "supplier_name": "Orion Supplies",
+        "customer_name": "XYZ Company",
+        "subtotal": 600.0,
+        "tax": 60.0,
+        "total": 660.0,
+        "currency": "BDT"
+      }
+    },
+    {
+      "filename": "ledger_multisheet_12.xlsx",
+      "expect_success": true,
+      "expected_ocr": false,
+      "expected_validation_status": "NEEDS_REVIEW",
+      "ground_truth": {
+        "invoice_number": "INV-2026-001",
+        "invoice_date": "2026-12-01",
+        "supplier_name": "ABC Limited",
+        "customer_name": "XYZ Company",
+        "subtotal": 1000.0,
+        "tax": 150.0,
+        "total": 1150.0,
+        "currency": "BDT"
+      }
+    },
+    {
+      "filename": "ledger_invoices_13.csv",
+      "expect_success": true,
+      "expected_ocr": false,
+      "expected_validation_status": "NEEDS_REVIEW",
+      "ground_truth": {
+        "invoice_number": "INV-2026-001",
+        "invoice_date": "2026-12-01",
+        "supplier_name": "ABC Limited",
+        "customer_name": "XYZ Company",
+        "subtotal": 1000.0,
+        "tax": 150.0,
+        "total": 1150.0,
+        "currency": "BDT"
+      }
+    },
+    {
+      "filename": "corrupted_invalid_15.pdf",
+      "expect_success": false,
+      "expected_ocr": false,
+      "expected_validation_status": "FAILED",
+      "ground_truth": {}
+    }
+  ]
+}

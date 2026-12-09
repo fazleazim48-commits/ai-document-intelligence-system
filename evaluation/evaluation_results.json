@@ -1,0 +1,154 @@
+{
+  "total_documents_tested": 13,
+  "successfully_processed_documents": 12,
+  "failed_documents": 1,
+  "success_rate": 0.9231,
+  "failure_rate": 0.0769,
+  "overall_extraction_accuracy": 0.9896,
+  "field_level_accuracy": {
+    "invoice_number": 1.0,
+    "invoice_date": 0.9167,
+    "supplier_name": 1.0,
+    "customer_name": 1.0,
+    "subtotal": 1.0,
+    "tax": 1.0,
+    "total": 1.0,
+    "currency": 1.0
+  },
+  "ocr_documents_tested": 4,
+  "ocr_field_accuracy": 0.9688,
+  "financial_validation_accuracy": 0.8462,
+  "total_processing_time_ms": 18869.51,
+  "avg_processing_time_ms": 1451.5,
+  "extractor_mode": "rule_based_fallback + spreadsheet_mapper",
+  "per_document_results": [
+    {
+      "filename": "inv_digital_valid_01.pdf",
+      "status": "PROCESSED",
+      "ocr_used": false,
+      "provider": "rule_based_fallback",
+      "elapsed_ms": 148.46,
+      "field_accuracy": 1.0,
+      "validation_status": "VALID",
+      "expected_validation_status": "VALID"
+    },
+    {
+      "filename": "inv_digital_valid_02.pdf",
+      "status": "PROCESSED",
+      "ocr_used": false,
+      "provider": "rule_based_fallback",
+      "elapsed_ms": 93.81,
+      "field_accuracy": 1.0,
+      "validation_status": "VALID",
+      "expected_validation_status": "VALID"
+    },
+    {
+      "filename": "inv_math_error_03.pdf",
+      "status": "PROCESSED",
+      "ocr_used": false,
+      "provider": "rule_based_fallback",
+      "elapsed_ms": 88.12,
+      "field_accuracy": 1.0,
+      "validation_status": "NEEDS_REVIEW",
+      "expected_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "filename": "inv_line_mismatch_04.pdf",
+      "status": "PROCESSED",
+      "ocr_used": false,
+      "provider": "rule_based_fallback",
+      "elapsed_ms": 97.09,
+      "field_accuracy": 1.0,
+      "validation_status": "NEEDS_REVIEW",
+      "expected_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "filename": "inv_missing_fields_05.pdf",
+      "status": "PROCESSED",
+      "ocr_used": false,
+      "provider": "rule_based_fallback",
+      "elapsed_ms": 81.6,
+      "field_accuracy": 1.0,
+      "validation_status": "NEEDS_REVIEW",
+      "expected_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "filename": "inv_scanned_pdf_07.pdf",
+      "status": "PROCESSED",
+      "ocr_used": true,
+      "provider": "rule_based_fallback",
+      "elapsed_ms": 3452.37,
+      "field_accuracy": 0.875,
+      "validation_status": "NEEDS_REVIEW",
+      "expected_validation_status": "VALID"
+    },
+    {
+      "filename": "inv_multipage_20p_08.pdf",
+      "status": "PROCESSED",
+      "ocr_used": false,
+      "provider": "rule_based_fallback",
+      "elapsed_ms": 205.95,
+      "field_accuracy": 1.0,
+      "validation_status": "VALID",
+      "expected_validation_status": "VALID"
+    },
+    {
+      "filename": "inv_image_png_09.png",
+      "status": "PROCESSED",
+      "ocr_used": true,
+      "provider": "rule_based_fallback",
+      "elapsed_ms": 2842.18,
+      "field_accuracy": 1.0,
+      "validation_status": "VALID",
+      "expected_validation_status": "VALID"
+    },
+    {
+      "filename": "inv_image_jpg_10.jpg",
+      "status": "PROCESSED",
+      "ocr_used": true,
+      "provider": "rule_based_fallback",
+      "elapsed_ms": 3676.52,
+      "field_accuracy": 1.0,
+      "validation_status": "VALID",
+      "expected_validation_status": "VALID"
+    },
+    {
+      "filename": "inv_image_tiff_11.tiff",
+      "status": "PROCESSED",
+      "ocr_used": true,
+      "provider": "rule_based_fallback",
+      "elapsed_ms": 8079.63,
+      "field_accuracy": 1.0,
+      "validation_status": "VALID",
+      "expected_validation_status": "VALID"
+    },
+    {
+      "filename": "ledger_multisheet_12.xlsx",
+      "status": "PROCESSED",
+      "ocr_used": false,
+      "provider": "spreadsheet_mapper",
+      "elapsed_ms": 54.24,
+      "field_accuracy": 1.0,
+      "validation_status": "NEEDS_REVIEW",
+      "expected_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "filename": "ledger_invoices_13.csv",
+      "status": "PROCESSED",
+      "ocr_used": false,
+      "provider": "spreadsheet_mapper",
+      "elapsed_ms": 44.48,
+      "field_accuracy": 1.0,
+      "validation_status": "WARNING",
+      "expected_validation_status": "NEEDS_REVIEW"
+    },
+    {
+      "filename": "corrupted_invalid_15.pdf",
+      "status": "FAILED",
+      "error": "Corrupted or unreadable PDF 'corrupted_invalid_15.pdf': Failed to load document (PDFium: Data format error).",
+      "elapsed_ms": 5.06,
+      "validation_status": "FAILED",
+      "expected_validation_status": "FAILED"
+    }
+  ]
+}
