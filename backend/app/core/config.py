@@ -27,13 +27,17 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     # Storage & Limits
-    STORAGE_DIR: str = str(BASE_DIR / "storage")
+    STORAGE_DIR: str = "/tmp/doc_intel_storage" if os.environ.get("VERCEL") == "1" else str(BASE_DIR / "storage")
     MAX_FILE_SIZE_MB: int = 50
     PDF_BATCH_SIZE: int = 25
     TESSERACT_CMD: str = ""
 
     # Database
-    DATABASE_URL: str = f"sqlite:///{(BASE_DIR / 'doc_intel.db').as_posix()}"
+    DATABASE_URL: str = (
+        "sqlite:////tmp/doc_intel.db"
+        if os.environ.get("VERCEL") == "1"
+        else f"sqlite:///{(BASE_DIR / 'doc_intel.db').as_posix()}"
+    )
 
     # Background Processing (Redis + Celery or local fallback)
     USE_CELERY: bool = False

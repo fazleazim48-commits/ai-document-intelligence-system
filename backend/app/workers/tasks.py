@@ -1,4 +1,5 @@
 import logging
+import os
 from concurrent.futures import ThreadPoolExecutor
 from typing import Optional
 
@@ -110,6 +111,14 @@ def enqueue_document_processing(document_id: str, db) -> ProcessingJob:
             logger.warning("Celery dispatch failed (%s), falling back to local async pool.", exc)
             job.queue_backend = "local_async_fallback"
             db.commit()
+
+    if os.environ.get("VERCEL") == "1":
+        # Serverless containers freeze background threads after returning a response;
+        # execute inline so document processing finishes deterministically.
+        job.queue_backend = "vercel_inline"
+        db.commit()
+        run_document_pipeline(document_id, job.id)
+        return job
 
     future = _local_executor.submit(_run_with_local_retry, document_id, job.id, settings.MAX_JOB_RETRIES)
     job.task_id = f"local-{id(future)}"

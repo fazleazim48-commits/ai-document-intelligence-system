@@ -12,7 +12,9 @@ import type {
   ValidationIssue,
 } from '../types';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD ? '/api' : 'http://localhost:8000/api');
 const DEFAULT_API_KEY = import.meta.env.VITE_DEFAULT_API_KEY || 'dev-api-key-change-me';
 
 export function getStoredApiKey(): string {

@@ -71,7 +71,7 @@ export const Layout: React.FC = () => {
             Enterprise Document Processing & Financial Verification Platform
           </h1>
           <a
-            href="http://localhost:8000/docs"
+            href={`${import.meta.env.PROD ? '' : 'http://localhost:8000'}/docs`}
             target="_blank"
             rel="noreferrer"
             className="text-xs font-medium text-blue-600 hover:text-blue-700"
