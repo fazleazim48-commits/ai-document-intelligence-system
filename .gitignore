@@ -22,6 +22,8 @@ frontend/.env.local
 # Local Storage & Database
 backend/storage/
 backend/*.db
+backend/*.db-shm
+backend/*.db-wal
 backend/*.sqlite
 backend/*.sqlite3
 *.log
@@ -29,3 +31,5 @@ backend/*.sqlite3
 # Evaluation runtime outputs (keep scripts and ground truth, ignore temp)
 .DS_Store
 Thumbs.db
+
+.vercel
